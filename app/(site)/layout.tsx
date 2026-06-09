@@ -1,48 +1,32 @@
-import { db } from "@/lib/db";
+import { siteSettings } from "@/lib/static-data";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 
-async function getSiteSettings() {
-  try {
-    const settings = await db.site.findMany();
-    const result: Record<string, any> = {};
-    for (const s of settings) result[s.key] = s.value;
-    return result;
-  } catch {
-    return {};
-  }
-}
-
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings();
-  const general = settings.general || {};
-  const theme = settings.theme || {};
-  const footer = settings.footer || {};
-  const social = settings.social || [];
-  const contact = settings.contact || {};
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  const { general, theme, footer, social, contact } = siteSettings;
 
   return (
     <>
       <style>{`
         :root {
-          --primary: ${hexToHsl(theme.primaryColor || "#6366f1")};
-          --font-sans: "${theme.fontBody || "Inter"}", system-ui, sans-serif;
-          --font-heading: "${theme.fontHeading || "Inter"}", system-ui, sans-serif;
+          --primary: ${hexToHsl(theme.primaryColor)};
+          --font-sans: "${theme.fontBody}", system-ui, sans-serif;
+          --font-heading: "${theme.fontHeading}", system-ui, sans-serif;
         }
       `}</style>
       <Header
-        siteName={general.name || "CMS Website"}
+        siteName={general.name}
         logo={general.logo}
-        headerStyle={theme.headerStyle || "solid"}
+        headerStyle={theme.headerStyle as any}
         primaryColor={theme.primaryColor}
       />
       <main className="pt-16">{children}</main>
       <Footer
-        siteName={general.name || "CMS Website"}
+        siteName={general.name}
         logo={general.logo}
         description={footer.description}
         copyright={footer.copyright}
-        columns={footer.columns || []}
+        columns={footer.columns}
         socialLinks={social}
         contactInfo={contact}
         primaryColor={theme.primaryColor}

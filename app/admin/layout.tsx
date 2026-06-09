@@ -1,20 +1,20 @@
-import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
-import Sidebar from "@/components/admin/Sidebar";
-import { SessionProvider } from "next-auth/react";
-
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
-  if (!session) redirect("/admin/login");
-
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SessionProvider>
-      <div className="flex h-screen bg-gray-50 overflow-hidden">
-        <Sidebar userName={session.user?.name || session.user?.email || ""} userRole={(session.user as any)?.role} />
-        <div className="flex-1 overflow-auto">
-          {children}
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
+      <div className="max-w-lg w-full text-center">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center mx-auto mb-6">
+          <span className="text-white font-bold text-2xl">C</span>
         </div>
+        <h1 className="text-2xl font-bold text-gray-900 mb-3">Area Admin</h1>
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6 text-left">
+          <p className="text-amber-800 font-semibold mb-2">⚠️ Database non configurato</p>
+          <p className="text-amber-700 text-sm">
+            Per accedere all&apos;area admin è necessario collegare un database PostgreSQL.
+            Questa operazione verrà eseguita nella fase successiva del progetto.
+          </p>
+        </div>
+        <a href="/" className="inline-block text-sm text-indigo-600 hover:underline">← Torna al sito</a>
       </div>
-    </SessionProvider>
+    </div>
   );
 }
